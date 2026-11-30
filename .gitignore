@@ -1,0 +1,10 @@
+# secrets and local config - never commit
+.env
+*.vault
+secrets/
+*.key
+*.pem
+
+# logs and temp files
+*.log
+*.tmp
