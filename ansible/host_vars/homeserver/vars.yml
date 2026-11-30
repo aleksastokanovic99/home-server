@@ -19,3 +19,6 @@ backup_disk_uuid: "{{ vault_backup_disk_uuid }}"
 samba_user: "{{ ansible_user }}"
 samba_password: "{{ vault_samba_password }}"
 samba_hosts_allow: "{{ vault_ansible_host.rsplit('.', 1)[0] }}. 127."
+
+# Backup and notifications
+ntfy_url: "{{ vault_ntfy_url }}"

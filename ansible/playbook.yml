@@ -1,9 +1,12 @@
 - name: Configure home server
   hosts: homeserver
   become: true
+  vars:
+    repo_root: "{{ playbook_dir }}/.."
   roles:
     - base
     - network
     - ssh
     - storage
     - samba
+    - backup

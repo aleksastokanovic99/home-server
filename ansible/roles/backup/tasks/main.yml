@@ -1,0 +1,38 @@
+- name: Install backup and notification scripts
+  ansible.builtin.copy:
+    src: "{{ repo_root }}/scripts/{{ item }}"
+    dest: "/usr/local/bin/{{ item }}"
+    mode: "0755"
+  loop:
+    - backup.sh
+    - backup-external.sh
+    - restore-test.sh
+    - prune-versions.sh
+    - notify.sh
+
+- name: Create the configuration directory
+  ansible.builtin.file:
+    path: /etc/home-server
+    state: directory
+    mode: "0755"
+
+- name: Configure push notifications (ntfy)
+  ansible.builtin.template:
+    src: notify.env.j2
+    dest: /etc/home-server/notify.env
+    mode: "0600"
+  diff: false   # never print the secret topic URL
+
+- name: Install the backup service
+  ansible.builtin.copy:
+    src: "{{ repo_root }}/systemd/backup-external.service"
+    dest: /etc/systemd/system/backup-external.service
+    mode: "0644"
+  notify: Reload systemd
+
+- name: Start the backup when the backup disk is plugged in
+  ansible.builtin.template:
+    src: 99-backup-disk.rules.j2
+    dest: /etc/udev/rules.d/99-backup-disk.rules
+    mode: "0644"
+  notify: Reload udev

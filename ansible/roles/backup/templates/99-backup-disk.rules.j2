@@ -1,0 +1,3 @@
+# Managed by Ansible - do not edit by hand.
+# Start the backup when the backup disk (matched by filesystem UUID) is plugged in.
+ACTION=="add", SUBSYSTEM=="block", ENV{ID_FS_UUID}=="{{ backup_disk_uuid }}", TAG+="systemd", ENV{SYSTEMD_WANTS}+="backup-external.service"
