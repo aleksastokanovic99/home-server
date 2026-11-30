@@ -1,3 +1,10 @@
 # Host-specific values that must not be public live in vault.yml (encrypted) as vault_* variables.
 ansible_host: "{{ vault_ansible_host }}"
 ansible_user: aleksas99
+
+# Network
+lan_interface: lan0
+lan_mac: "{{ vault_lan_mac }}"
+lan_address: "{{ vault_ansible_host }}/24"
+lan_gateway: "{{ vault_lan_gateway }}"
+dns_servers: "{{ vault_dns_servers }}"

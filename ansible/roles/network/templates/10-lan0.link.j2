@@ -1,0 +1,8 @@
+# Managed by Ansible - do not edit by hand.
+# Stable NIC name tied to the MAC address, so it does not change when PCIe cards
+# are added or removed (the server runs headless without a GPU).
+[Match]
+MACAddress={{ lan_mac }}
+
+[Link]
+Name={{ lan_interface }}

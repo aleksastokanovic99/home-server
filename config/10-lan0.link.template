@@ -1,8 +1,0 @@
-# Give the onboard NIC a stable name (lan0) tied to its MAC address,
-# so it does not change when PCIe cards are added or removed (e.g. running headless without a GPU).
-# Install to /etc/systemd/network/ and run update-initramfs -u.
-[Match]
-MACAddress=@LAN_MAC@
-
-[Link]
-Name=lan0

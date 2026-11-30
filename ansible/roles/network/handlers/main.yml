@@ -1,0 +1,7 @@
+- name: Update initramfs
+  ansible.builtin.command: update-initramfs -u
+  changed_when: true
+
+- name: Network reboot required
+  ansible.builtin.debug:
+    msg: "Network configuration changed - reboot the server to apply it."

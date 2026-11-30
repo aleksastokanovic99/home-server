@@ -1,0 +1,4 @@
+# Managed by Ansible - do not edit by hand.
+{% for server in dns_servers %}
+nameserver {{ server }}
+{% endfor %}
