@@ -1,0 +1,4 @@
+---
+# Encrypted host variables cannot be decrypted in CI
+exclude_paths:
+  - host_vars/

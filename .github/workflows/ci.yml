@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install linters
+        run: sudo apt-get update && sudo apt-get install -y shellcheck ansible ansible-lint
+
+      - name: ShellCheck
+        run: shellcheck scripts/*.sh
+
+      - name: ansible-lint
+        working-directory: ansible
+        run: |
+          # ansible.cfg points to a vault password file; CI has no secrets, so use a dummy one
+          echo dummy > ~/.home-server-vault-pass
+          ansible-lint playbook.yml

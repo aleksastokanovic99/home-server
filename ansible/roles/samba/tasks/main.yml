@@ -27,4 +27,5 @@
   environment:
     SAMBA_PASSWORD: "{{ samba_password }}"
   when: samba_user_check.rc != 0
+  changed_when: true
   no_log: true

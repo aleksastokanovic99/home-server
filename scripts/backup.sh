@@ -22,6 +22,7 @@ if [[ ! -f "$DEST/$MARKER" ]]; then
     exit 1
 fi
 
+# shellcheck disable=SC2016  # $RECYCLE.BIN is a literal Windows folder name
 rsync -rt --delete \
     --backup --backup-dir="_versions/$STAMP" \
     --exclude='System Volume Information' \

@@ -1,4 +1,5 @@
 # home-server
+[![CI](https://github.com/aleksastokanovic99/home-server/actions/workflows/ci.yml/badge.svg)](https://github.com/aleksastokanovic99/home-server/actions/workflows/ci.yml)
 
 A power-efficient, headless home file server with automatic, versioned backups to a portable offline drive.
 Fully reproducible from a fresh Debian install with Ansible.
