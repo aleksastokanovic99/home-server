@@ -1,0 +1,2 @@
+# Start the backup when the backup disk (matched by filesystem UUID) is plugged in.
+ACTION=="add", SUBSYSTEM=="block", ENV{ID_FS_UUID}=="@BACKUP_DISK_UUID@", TAG+="systemd", ENV{SYSTEMD_WANTS}+="backup-external.service"

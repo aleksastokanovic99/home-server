@@ -4,11 +4,15 @@
 # Usage: backup.sh [extra rsync options, e.g. -n for a dry run]
 set -euo pipefail
 
-SRC="/srv/data/"
+SRC_MOUNT="/srv/data"
 DEST="${BACKUP_DEST:-/mnt/eksterni}"
 MARKER=".backup-target"
 STAMP="$(date +%F_%H%M%S)"
 
+if ! mountpoint -q "$SRC_MOUNT"; then
+    echo "ERROR: source $SRC_MOUNT is not mounted" >&2
+    exit 1
+fi
 if ! mountpoint -q "$DEST"; then
     echo "ERROR: $DEST is not mounted" >&2
     exit 1
@@ -29,4 +33,4 @@ rsync -rt --delete \
     --exclude="$MARKER" \
     --itemize-changes --stats \
     "$@" \
-    "$SRC" "$DEST/"
+    "$SRC_MOUNT/" "$DEST/"

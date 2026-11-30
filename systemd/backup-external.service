@@ -1,0 +1,9 @@
+[Unit]
+Description=Backup /srv/data to the external backup disk
+Requires=srv-data.mount
+After=srv-data.mount
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/backup-external.sh
+TimeoutStartSec=infinity
