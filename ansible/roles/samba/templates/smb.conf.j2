@@ -1,0 +1,24 @@
+# Managed by Ansible - do not edit by hand.
+[global]
+   workgroup = WORKGROUP
+   server role = standalone server
+   log file = /var/log/samba/log.%m
+   max log size = 1000
+   logging = file
+   panic action = /usr/share/samba/panic-action %d
+   map to guest = never
+
+   # No printers on this server
+   load printers = no
+   printing = bsd
+   printcap name = /dev/null
+   disable spoolss = yes
+
+[data]
+   path = {{ data_mount }}
+   valid users = {{ samba_user }}
+   read only = no
+   browseable = yes
+   create mask = 0644
+   directory mask = 0755
+   hosts allow = {{ samba_hosts_allow }}

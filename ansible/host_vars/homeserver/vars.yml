@@ -14,3 +14,8 @@ data_mount: /srv/data
 backup_mount: /mnt/eksterni
 data_disk_uuid: "{{ vault_data_disk_uuid }}"
 backup_disk_uuid: "{{ vault_backup_disk_uuid }}"
+
+# Samba
+samba_user: "{{ ansible_user }}"
+samba_password: "{{ vault_samba_password }}"
+samba_hosts_allow: "{{ vault_ansible_host.rsplit('.', 1)[0] }}. 127."
