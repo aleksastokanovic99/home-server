@@ -1,0 +1,3 @@
+# Host-specific values that must not be public live in vault.yml (encrypted) as vault_* variables.
+ansible_host: "{{ vault_ansible_host }}"
+ansible_user: aleksas99
