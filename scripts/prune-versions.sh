@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# prune-versions.sh - delete _versions/<timestamp> folders older than KEEP_DAYS (default: 365).
+# prune-versions.sh - delete _versions/<timestamp> folders and their .log files
+# older than KEEP_DAYS (default: 365).
 set -euo pipefail
 
 DEST="${BACKUP_DEST:-/mnt/eksterni}"
@@ -12,12 +13,12 @@ if ! mountpoint -q "$DEST"; then
 fi
 [[ -d "$DEST/_versions" ]] || exit 0
 
-for dir in "$DEST"/_versions/*/; do
-    [[ -d "$dir" ]] || continue
-    name="$(basename "$dir")"
-    # only touch folders named like 2026-11-30_120115, older than the cutoff date
+for entry in "$DEST"/_versions/*; do
+    [[ -e "$entry" ]] || continue
+    name="$(basename "$entry")"
+    # only touch entries named like 2026-11-30_120115 or 2026-11-30_120115.log, older than the cutoff
     if [[ "$name" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}_ && "${name:0:10}" < "$CUTOFF" ]]; then
         echo "Pruning old versions: $name"
-        rm -rf -- "$dir"
+        rm -rf -- "$entry"
     fi
 done
