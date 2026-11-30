@@ -18,6 +18,10 @@ jobs:
 
       - name: ansible-lint
         working-directory: ansible
+        # The runner image ships its own newer Ansible via pipx; use only the apt-installed
+        # versions (same as the local Ubuntu 24.04 / WSL environment).
+        env:
+          PATH: /usr/sbin:/usr/bin:/sbin:/bin
         run: |
           # ansible.cfg points to a vault password file; CI has no secrets, so use a dummy one
           echo dummy > ~/.home-server-vault-pass
