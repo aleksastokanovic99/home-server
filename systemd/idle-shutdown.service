@@ -1,0 +1,6 @@
+[Unit]
+Description=Power off the server when idle
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/idle-shutdown.sh
