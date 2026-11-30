@@ -22,3 +22,8 @@ samba_hosts_allow: "{{ vault_ansible_host.rsplit('.', 1)[0] }}. 127."
 
 # Backup and notifications
 ntfy_url: "{{ vault_ntfy_url }}"
+
+# Monitoring and power
+data_disk_id: "{{ vault_data_disk_id }}"
+system_disk_id: "{{ vault_system_disk_id }}"
+idle_shutdown_minutes: 30
