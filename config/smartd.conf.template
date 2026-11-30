@@ -1,0 +1,6 @@
+# smartd.conf - monitor the data disk and the system SSD.
+# Alerts are sent as push notifications via smartd-notify.sh (ntfy).
+#   -a       default monitoring: health, error logs, self-test logs, pending/uncorrectable sectors
+#   -R 5!    alert on ANY change of Reallocated_Sector_Ct (data disk already has 1 reallocated sector)
+@DISK_A_ID@ -a -R 5! -m <nomailer> -M exec /usr/local/bin/smartd-notify.sh
+@SYSTEM_DISK_ID@ -a -m <nomailer> -M exec /usr/local/bin/smartd-notify.sh
