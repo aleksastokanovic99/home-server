@@ -35,3 +35,5 @@ echo "Backup disk detected, mounting $MOUNTPOINT"
 "$NOTIFY" "Backup started" "Backup disk detected, backup is running..." low floppy_disk
 mount "$MOUNTPOINT"
 /usr/local/bin/backup.sh
+/usr/local/bin/restore-test.sh 20
+/usr/local/bin/prune-versions.sh
