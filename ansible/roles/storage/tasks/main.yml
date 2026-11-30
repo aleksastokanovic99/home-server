@@ -1,0 +1,34 @@
+- name: Create mount points
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - "{{ data_mount }}"
+    - "{{ backup_mount }}"
+
+- name: Mount the data disk
+  ansible.posix.mount:
+    path: "{{ data_mount }}"
+    src: "UUID={{ data_disk_uuid }}"
+    fstype: ext4
+    opts: defaults,noatime,nofail
+    dump: "0"
+    passno: "2"
+    state: mounted
+
+- name: Register the backup disk (mounted only by the backup service)
+  ansible.posix.mount:
+    path: "{{ backup_mount }}"
+    src: "UUID={{ backup_disk_uuid }}"
+    fstype: ntfs3
+    opts: uid=1000,gid=1000,noauto,nofail
+    dump: "0"
+    passno: "0"
+    state: present
+
+- name: Give the admin user ownership of the data disk
+  ansible.builtin.file:
+    path: "{{ data_mount }}"
+    owner: "{{ ansible_user }}"
+    group: "{{ ansible_user }}"

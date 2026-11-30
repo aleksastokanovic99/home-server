@@ -8,3 +8,9 @@ lan_mac: "{{ vault_lan_mac }}"
 lan_address: "{{ vault_ansible_host }}/24"
 lan_gateway: "{{ vault_lan_gateway }}"
 dns_servers: "{{ vault_dns_servers }}"
+
+# Storage
+data_mount: /srv/data
+backup_mount: /mnt/eksterni
+data_disk_uuid: "{{ vault_data_disk_uuid }}"
+backup_disk_uuid: "{{ vault_backup_disk_uuid }}"

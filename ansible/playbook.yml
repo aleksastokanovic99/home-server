@@ -4,3 +4,5 @@
   roles:
     - base
     - network
+    - ssh
+    - storage
