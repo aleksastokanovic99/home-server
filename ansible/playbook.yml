@@ -1,0 +1,5 @@
+- name: Configure home server
+  hosts: homeserver
+  become: true
+  roles:
+    - base

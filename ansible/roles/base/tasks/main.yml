@@ -1,0 +1,19 @@
+- name: Install base packages
+  ansible.builtin.apt:
+    name:
+      - smartmontools
+      - tmux
+      - parted
+      - rsync
+      - curl
+      - ethtool
+      - git
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Allow the admin user to read system logs
+  ansible.builtin.user:
+    name: "{{ ansible_user }}"
+    groups: adm
+    append: true
